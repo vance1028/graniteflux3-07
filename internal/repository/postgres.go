@@ -364,7 +364,7 @@ func wrapWrite(err error) error {
 	if errors.As(err, &postgresError) {
 		switch postgresError.Code {
 		case "22003", "22P02", "23502", "23503", "23505", "23514":
-			return domain.DatabaseConflict(err)
+			return fmt.Errorf("repository write: %w: %w", err, domain.ErrConflict)
 		}
 	}
 	return fmt.Errorf("repository write: %w", err)

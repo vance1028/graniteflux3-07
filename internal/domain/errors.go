@@ -1,9 +1,6 @@
 package domain
 
-import (
-	"errors"
-	"fmt"
-)
+import "errors"
 
 var (
 	ErrNotFound          = errors.New("not found")
@@ -13,10 +10,3 @@ var (
 	ErrExpired           = errors.New("sample expired")
 	ErrIdempotency       = errors.New("idempotency key conflict")
 )
-
-func DatabaseConflict(err error) error {
-	if err == nil {
-		return nil
-	}
-	return fmt.Errorf("database constraint: %v", err)
-}
